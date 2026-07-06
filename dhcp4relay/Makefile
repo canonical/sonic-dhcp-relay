@@ -62,7 +62,7 @@ $(PCAPPP_DONE):
 	stg import -s ../patch/series
 	popd
 
-	cd $(PCAPPLUSPLUS_DIR) && cmake -S . -B build && cmake --build build
+	cd $(PCAPPLUSPLUS_DIR) && cmake -S . -B build -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_CXX_FLAGS=-Wno-error=free-nonheap-object && cmake --build build
 	cd build && make && sudo cmake --install .
 
 	touch $@
